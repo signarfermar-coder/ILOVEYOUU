@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Favorite Person</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            handwritten: ['"Dancing Script"', 'cursive'],
+            body: ['Poppins', 'sans-serif']
+          },
+          colors: {
+            blush: '#fff1f6',
+            petal: '#ffd6e8',
+            rose: '#ff79ad',
+            berry: '#d6336c',
+            cream: '#fffafc'
+          },
+          boxShadow: {
+            soft: '0 18px 50px rgba(214, 51, 108, 0.16)',
+            glow: '0 0 35px rgba(255, 121, 173, 0.35)'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 121, 173, 0.26), transparent 32rem),
+        radial-gradient(circle at bottom right, rgba(255, 214, 232, 0.45), transparent 28rem),
+        linear-gradient(135deg, #fffafc 0%, #fff1f6 50%, #ffffff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 18px 50px rgba(214, 51, 108, 0.16);
+      backdrop-filter: blur(18px);
+    }
+
+    .section-panel {
+      animation: sectionIn 0.65s ease both;
+    }
+
+    @keyframes sectionIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .heart-float {
+      position: fixed;
+      bottom: -40px;
+      left: var(--left);
+      color: var(--color);
+      font-size: var(--size);
+      opacity: 0.72;
+      animation: floatUp var(--duration) linear infinite;
+      animation-delay: var(--delay);
+      pointer-events: none;
+      z-index: 0;
+      filter: drop-shadow(0 8px 12px rgba(214, 51, 108, 0.18));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.72;
+      }
+      100% {
+        transform: translate3d(var(--drift), -112vh, 0) rotate(28deg);
+        opacity: 0;
+      }
+    }
+
+    .burst-heart {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: #ff79ad;
+      pointer-events: none;
+      z-index: 50;
+      animation: burst 1.45s ease-out forwards;
+      animation-delay: var(--delay);
+      font-size: var(--size);
+    }
+
+    @keyframes burst {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+      }
+      18% {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.35) rotate(var(--r));
+      }
+    }
+
+    .nav-btn.active {
+      background: #ff79ad;
+      color: white;
+      box-shadow: 0 12px 26px rgba(214, 51, 108, 0.23);
+    }
+
+    .secret-screen {
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.8), transparent 15rem),
+        radial-gradient(circle at 80% 80%, rgba(255, 214, 232, 0.9), transparent 20rem),
+        linear-gradient(145deg, #ff9fbd 0%, #ffd6e8 54%, #fff1f6 100%);
+    }
+
+    .secret-card {
+      animation: secretCardIn 0.8s ease both;
+      transform: rotate(0deg);
+    }
+
+    @keyframes secretCardIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .shake {
+      animation: shake 0.38s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% {
+        transform: translateX(0);
+      }
+      25% {
+        transform: translateX(-8px);
+      }
+      75% {
+        transform: translateX(8px);
+      }
+    }
+
+    .polaroid {
+      transform: rotate(var(--tilt));
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-8px) scale(1.02);
+      box-shadow: 0 18px 42px rgba(214, 51, 108, 0.2);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-berry">
+  <div id="floatingHearts" aria-hidden="true"></div>
+
+  <section id="secretScreen" class="secret-screen fixed inset-0 z-[80] grid place-items-center overflow-hidden px-5">
+    <div class="absolute inset-0 opacity-50" aria-hidden="true">
+      <span class="absolute left-[8%] top-[14%] text-5xl text-white/70">♥</span>
+      <span class="absolute right-[10%] top-[20%] text-3xl text-white/70">♥</span>
+      <span class="absolute bottom-[16%] left-[18%] text-4xl text-white/60">♥</span>
+      <span class="absolute bottom-[22%] right-[18%] text-6xl text-white/50">♥</span>
+    </div>
+
+    <form id="secretForm" class="secret-card glass relative w-full max-w-3xl rounded-[2rem] bg-white/82 px-6 py-9 text-center shadow-soft sm:rounded-[2.5rem] sm:px-12 sm:py-12">
+      <p class="mb-3 text-xs font-bold uppercase tracking-[0.35em] text-rose sm:text-sm">this cute website</p>
+      <h2 class="font-handwritten text-5xl leading-none text-berry sm:text-7xl">Enter the secret code</h2>
+      <input
+        id="secretInput"
+        class="mx-auto mt-7 block w-full max-w-2xl rounded-2xl border-2 border-rose/70 bg-white/70 px-5 py-4 text-center text-xl font-bold tracking-[0.35em] text-berry outline-none transition placeholder:tracking-normal placeholder:text-berry/35 focus:border-berry focus:shadow-glow sm:text-2xl"
+        type="password"
+        inputmode="numeric"
+        autocomplete="off"
+        maxlength="8"
+        placeholder="********"
+        aria-label="Secret code"
+      />
+      <button class="mt-6 min-w-36 rounded-2xl bg-rose px-9 py-3 font-bold text-white shadow-glow transition hover:-translate-y-1 hover:bg-berry" type="submit">Enter</button>
+      <p id="secretError" class="mt-4 min-h-6 text-sm font-semibold text-berry/70" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <main id="siteContent" class="relative z-10 mx-auto hidden min-h-screen w-full max-w-7xl flex-col px-4 py-5 sm:px-6 lg:px-8">
+    <header class="glass sticky top-3 z-40 rounded-full px-3 py-3">
+      <nav id="nav" class="flex gap-2 overflow-x-auto sm:justify-center" aria-label="Scrapbook sections"></nav>
+    </header>
+
+    <section class="grid gap-6 pb-8 pt-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div class="space-y-5">
+        <p class="inline-flex rounded-full bg-white/75 px-4 py-2 text-sm font-semibold text-rose shadow-sm">A tiny scrapbook for my favorite girl</p>
+        <div>
+          <h1 class="font-handwritten text-6xl leading-none text-berry sm:text-7xl lg:text-8xl">For my love</h1>
+          <p class="mt-4 max-w-xl text-base leading-8 text-berry/75 sm:text-lg">
+            A warm little effort to gather up some of the things that make you so wonderful and put them in one place. I hope this site feels like a soft hug, a sweet note, and a reminder of how deeply you are loved every time you visit.
+          </p>
+        </div>
+      </div>
+
+      <div class="glass relative min-h-72 overflow-hidden rounded-[2rem] p-4 sm:min-h-96">
+        <img
+          class="h-full min-h-72 w-full rounded-[1.5rem] object-cover sm:min-h-96"
+          src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=85"
+          alt="A romantic couple holding hands"
+        />
+        <div class="absolute bottom-7 left-7 right-7 rounded-3xl bg-white/70 p-5 text-berry shadow-soft backdrop-blur-md">
+          <p class="font-handwritten text-4xl">Every page is a little I love you.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="content" class="pb-10"></section>
+  </main>
+
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-berry/70 p-4 backdrop-blur-sm">
+    <button id="closeLightbox" class="absolute right-5 top-5 rounded-full bg-white/90 px-4 py-2 font-semibold text-berry shadow-soft" type="button">Close</button>
+    <figure class="glass max-h-[88vh] max-w-4xl overflow-hidden rounded-[2rem] p-3">
+      <img id="lightboxImage" class="max-h-[74vh] w-full rounded-[1.4rem] object-contain" src="" alt="" />
+      <figcaption id="lightboxCaption" class="px-3 py-4 text-center font-handwritten text-3xl text-berry"></figcaption>
+    </figure>
+  </div>
+
+  <script>
+    const scrapbook = {
+      nav: [
+        { id: 'letter', icon: '❤️', label: 'Love Letter' },
+        { id: 'music', icon: '🎵', label: 'Music' },
+        { id: 'notes', icon: '📝', label: 'Notes' },
+        { id: 'gallery', icon: '📸', label: 'Gallery' }
+      ],
+      letter: {
+        title: 'My sweetest love,',
+        paragraphs: [
+            'I made this little scrapbook because three months with you have filled my heart with memories too precious to keep to myself.',
+            'You make ordinary moments feel extraordinary. Whether we are laughing together, talking about random things, or simply spending time with each other, every moment becomes a memory I treasure. You are my favorite part of every day, and I love the warmth, happiness, and peace you bring into my life.',
+            'Thank you for being my favorite person, my safe place, and my constant source of happiness. Happy 3rd Monthsary, my love. No matter how many days pass, I will always be grateful for every memory we create together. You are loved deeply, softly, endlessly, and always. ❤️'
+        ],
+        signature: 'Forever yours'
+      },
+      songs: [
+        {
+          title: 'Butterflies',
+          artist: 'Queen Naija',
+          cover: 'https://ratedrnb.com/cdn/2020/07/queen-naija-butterflies-pt-2-remix.jpg',
+          audio: 'audio/Queen Naija - Butterflies Pt. 2.mp3'
+        },
+        {
+          title: 'Anyone',
+          artist: 'Justin Bieber',
+          cover: 'https://www.lopinionista.it/wp-content/uploads/2021/01/anyone-justin-bieber.jpg',
+          audio: 'Justin Bieber - Anyone (Lyrics).mp3'
+        },
+        {
+          title: 'CANDYRELLA',
+          artist: 'Paul Partohap',
+          cover: 'https://i.ytimg.com/vi/7A3pizkteak/maxresdefault.jpg',
+          audio: 'Paul Partohap - CANDYRELLA (Lyric Video).mp3'
+        }
+      ],
+      notes: [
+        { text: 'You are my favorite notification, my favorite smile, and my favorite person to miss.', color: 'bg-pink-100' },
+        { text: 'I hope today feels as gentle and lovely as you make my life feel.', color: 'bg-rose-100' },
+        { text: 'If love had a playlist, every song would somehow sound like you.', color: 'bg-fuchsia-100' },
+        { text: 'You make home feel less like a place and more like a heartbeat.', color: 'bg-white' },
+        { text: 'Reminder: you are beautiful, brilliant, and loved beyond words.', color: 'bg-pink-50' },
+        { text: 'I would choose you in every version of every little universe.', color: 'bg-rose-50' }
+      ],
+      photos: [
+        {
+          caption: 'I',
+          src: '0d512a14-2b39-4870-b5ee-088d7b1e312f.jpg'
+        },
+        {
+          caption: 'LOVE',
+          src: '115fb36e-f852-432c-a99b-d3d3fcbcb98b.jpg'
+        },
+        {
+          caption: 'YOU',
+          src: '876f46d2-bf0c-4f55-8b0d-17d53719fae0.jpg'
+        },
+        {
+          caption: 'SO',
+          src: 'a41fe629-dede-4e12-a686-5f5ac4c13b41.jpg'
+        },
+        {
+          caption: 'MUCH',
+          src: 'ff85c42b-834e-4f56-9630-f71eca7372f7.jpg'
+        }
+      ]
+    };
+
+    const content = document.getElementById('content');
+    const nav = document.getElementById('nav');
+    const secretCode = '03012026';
+    let currentSongIndex = 0;
+
+    function createNav() {
+      nav.innerHTML = scrapbook.nav.map((item, index) => `
+        <button
+          class="nav-btn ${index === 0 ? 'active' : ''} flex shrink-0 items-center gap-2 rounded-full px-4 py-3 text-sm font-bold text-berry transition hover:-translate-y-0.5 hover:bg-white hover:shadow-soft sm:text-base"
+          type="button"
+          data-section="${item.id}"
+        >
+          <span aria-hidden="true">${item.icon}</span>
+          <span>${item.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function sectionShell(title, subtitle, inner) {
+      return `
+        <article class="section-panel glass overflow-hidden rounded-[2rem] p-5 sm:p-8">
+          <div class="mb-7 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 class="font-handwritten text-5xl text-berry sm:text-6xl">${title}</h2>
+              <p class="mt-2 max-w-2xl text-sm leading-7 text-berry/70 sm:text-base">${subtitle}</p>
+            </div>
+          </div>
+          ${inner}
+        </article>
+      `;
+    }
+
+    function renderLetter() {
+      const letter = scrapbook.letter;
+      content.innerHTML = sectionShell('Love Letter', 'A tiny card full of all the words I wish I could hand you with flowers.', `
+        <div class="mx-auto max-w-3xl rounded-[1.75rem] bg-white/80 p-6 shadow-soft ring-1 ring-white sm:p-10">
+          <div class="rounded-[1.4rem] border border-petal bg-blush/70 p-6 sm:p-8">
+            <h3 class="font-handwritten text-5xl text-rose">${letter.title}</h3>
+            <div class="mt-5 space-y-5 text-base leading-8 text-berry/78 sm:text-lg">
+              ${letter.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}
+            </div>
+            <p class="mt-8 text-right font-handwritten text-4xl text-rose">${letter.signature}</p>
+          </div>
+        </div>
+      `);
+      burstHearts();
+    }
+
+    function renderMusic() {
+      const song = scrapbook.songs[currentSongIndex];
+      content.innerHTML = sectionShell('Songs that remind me of you', 'A little playlist for the moments when missing you needs a soundtrack.', `
+        <div class="grid gap-6 lg:grid-cols-[1fr_0.9fr]">
+          <div class="grid gap-4">
+            ${scrapbook.songs.map((track, index) => `
+              <button
+                class="song-btn group grid grid-cols-[72px_1fr_auto] items-center gap-4 rounded-[1.4rem] bg-white/75 p-3 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-soft ${index === currentSongIndex ? 'ring-2 ring-rose' : ''}"
+                type="button"
+                data-song="${index}"
+              >
+                <img class="h-[72px] w-[72px] rounded-2xl object-cover" src="${track.cover}" alt="${track.title} cover art">
+                <span>
+                  <span class="block font-bold text-berry">${track.title}</span>
+                  <span class="block text-sm text-berry/60">${track.artist}</span>
+                </span>
+                <span class="grid h-11 w-11 place-items-center rounded-full bg-rose text-white shadow-glow transition group-hover:scale-105">▶</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="rounded-[1.75rem] bg-white/75 p-5 shadow-soft">
+            <img class="aspect-square w-full rounded-[1.4rem] object-cover shadow-soft" src="${song.cover}" alt="${song.title} cover art">
+            <div class="pt-5">
+              <p class="text-sm font-semibold uppercase tracking-[0.18em] text-rose">Now playing</p>
+              <h3 class="mt-1 text-2xl font-bold text-berry">${song.title}</h3>
+              <p class="text-berry/65">${song.artist}</p>
+              <audio class="mt-5 w-full accent-rose" controls src="${song.audio}"></audio>
+            </div>
+          </div>
+        </div>
+      `);
+      bindSongButtons();
+    }
+
+    function renderNotes() {
+      content.innerHTML = sectionShell('Sweet Notes', 'Tiny reminders you can open whenever you need a little extra love.', `
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          ${scrapbook.notes.map((note, index) => `
+            <div class="${note.color} min-h-44 rounded-[1.5rem] p-6 shadow-sm ring-1 ring-white transition duration-300 hover:-translate-y-2 hover:rotate-1 hover:shadow-soft">
+              <p class="mb-5 text-3xl">💌</p>
+              <p class="text-base leading-7 text-berry/78">${note.text}</p>
+              <p class="mt-5 font-handwritten text-3xl text-rose">note ${index + 1}</p>
+            </div>
+          `).join('')}
+        </div>
+      `);
+    }
+
+    function renderGallery() {
+      content.innerHTML = sectionShell('Gallery', 'A scrapbook wall for the pictures that deserve a thousand little hearts.', `
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          ${scrapbook.photos.map((photo, index) => `
+            <button class="polaroid bg-white p-3 pb-6 text-left shadow-soft" style="--tilt: ${index % 2 === 0 ? '-1.5deg' : '1.5deg'}" type="button" data-photo="${index}">
+              <img class="aspect-[4/5] w-full rounded-xl object-cover" src="${photo.src}" alt="${photo.caption}">
+              <span class="mt-4 block text-center font-handwritten text-3xl text-berry">${photo.caption}</span>
+            </button>
+          `).join('')}
+        </div>
+      `);
+      bindGallery();
+    }
+
+    function setActive(section) {
+      document.querySelectorAll('.nav-btn').forEach(button => {
+        button.classList.toggle('active', button.dataset.section === section);
+      });
+    }
+
+    function renderSection(section) {
+      setActive(section);
+      const renderers = {
+        letter: renderLetter,
+        music: renderMusic,
+        notes: renderNotes,
+        gallery: renderGallery
+      };
+      renderers[section]();
+      content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function bindSongButtons() {
+      document.querySelectorAll('.song-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          currentSongIndex = Number(button.dataset.song);
+          renderMusic();
+        });
+      });
+    }
+
+    function bindGallery() {
+      document.querySelectorAll('[data-photo]').forEach(button => {
+        button.addEventListener('click', () => {
+          const photo = scrapbook.photos[Number(button.dataset.photo)];
+          document.getElementById('lightboxImage').src = photo.src;
+          document.getElementById('lightboxImage').alt = photo.caption;
+          document.getElementById('lightboxCaption').textContent = photo.caption;
+          document.getElementById('lightbox').classList.remove('hidden');
+          document.getElementById('lightbox').classList.add('flex');
+        });
+      });
+    }
+
+    function createFloatingHearts() {
+      const holder = document.getElementById('floatingHearts');
+      const colors = ['#ff79ad', '#ff9fc5', '#ffd6e8', '#d6336c'];
+      holder.innerHTML = Array.from({ length: 24 }, (_, index) => {
+        const left = Math.round(Math.random() * 100);
+        const size = 15 + Math.round(Math.random() * 22);
+        const duration = 10 + Math.round(Math.random() * 12);
+        const delay = -Math.round(Math.random() * 14);
+        const drift = `${Math.round(Math.random() * 120 - 60)}px`;
+        const color = colors[index % colors.length];
+        return `<span class="heart-float" style="--left:${left}%;--size:${size}px;--duration:${duration}s;--delay:${delay}s;--drift:${drift};--color:${color};">♥</span>`;
+      }).join('');
+    }
+
+    function burstHearts() {
+      Array.from({ length: 20 }, (_, index) => {
+        const heart = document.createElement('span');
+        heart.className = 'burst-heart';
+        heart.textContent = '♥';
+        heart.style.setProperty('--x', `${Math.round(Math.random() * 360 - 180)}px`);
+        heart.style.setProperty('--y', `${Math.round(Math.random() * 280 - 190)}px`);
+        heart.style.setProperty('--r', `${Math.round(Math.random() * 110 - 55)}deg`);
+        heart.style.setProperty('--size', `${18 + Math.round(Math.random() * 24)}px`);
+        heart.style.setProperty('--delay', `${index * 0.035}s`);
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1700);
+      });
+    }
+
+    document.getElementById('closeLightbox').addEventListener('click', () => {
+      document.getElementById('lightbox').classList.add('hidden');
+      document.getElementById('lightbox').classList.remove('flex');
+    });
+
+    document.getElementById('lightbox').addEventListener('click', event => {
+      if (event.target.id === 'lightbox') {
+        document.getElementById('closeLightbox').click();
+      }
+    });
+
+    createNav();
+    createFloatingHearts();
+    nav.addEventListener('click', event => {
+      const button = event.target.closest('[data-section]');
+      if (button) {
+        renderSection(button.dataset.section);
+      }
+    });
+    renderLetter();
+
+    document.getElementById('secretForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const screen = document.getElementById('secretScreen');
+      const card = event.currentTarget;
+      const input = document.getElementById('secretInput');
+      const error = document.getElementById('secretError');
+
+      if (input.value.trim() === secretCode) {
+        screen.classList.add('opacity-0', 'pointer-events-none');
+        screen.style.transition = 'opacity 0.55s ease';
+        document.getElementById('siteContent').classList.remove('hidden');
+        document.getElementById('siteContent').classList.add('flex');
+        burstHearts();
+        setTimeout(() => screen.remove(), 600);
+        return;
+      }
+
+      error.textContent = 'Try again, sweetheart.';
+      input.value = '';
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+      input.focus();
+    });
+  </script>
+</body>
+</html>
